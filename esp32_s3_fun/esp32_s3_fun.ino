@@ -97,14 +97,14 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
 
     <section class="panel">
       <div class="hint">
-        Red small LED = power/status, cannot show rainbow.<br>
-        White square marked RGB = controllable WS2812 RGB LED.<br>
-        Current RGB GPIO: <span id="pin">48</span>
+        红色小灯是电源/状态灯，不是彩虹灯。<br>
+        白色方块 RGB 才是可控 WS2812 彩虹灯。<br>
+        当前 RGB 灯脚：GPIO<span id="pin">48</span>
       </div>
     </section>
 
     <section class="panel">
-      <label>RGB GPIO test: press each one and watch the white square</label>
+      <label>RGB 灯脚测试：逐个点，看白色方块亮不亮</label>
       <div class="row">
         <button onclick="pin(48)">GPIO48</button>
         <button onclick="pin(38)">GPIO38</button>
@@ -112,34 +112,34 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
         <button onclick="pin(8)">GPIO8</button>
         <button onclick="pin(2)">GPIO2</button>
       </div>
-      <p class="hint" id="status">If it lights, keep that GPIO and press Rainbow.</p>
+      <p class="hint" id="status">哪个 GPIO 点亮白色方块，就用哪个；然后点“彩虹”。</p>
     </section>
 
     <section class="panel">
       <div class="row">
-        <button class="rainbow" onclick="mode('rainbow')">Rainbow</button>
-        <button onclick="mode('breathe')">Breathe</button>
-        <button onclick="mode('police')">Flash</button>
-        <button class="off" onclick="mode('off')">Off</button>
+        <button class="rainbow" onclick="mode('rainbow')">彩虹</button>
+        <button onclick="mode('breathe')">呼吸</button>
+        <button onclick="mode('police')">闪烁</button>
+        <button class="off" onclick="mode('off')">关闭</button>
       </div>
     </section>
 
     <section class="panel">
       <div class="row">
-        <button class="red" onclick="rgb(255,0,0)">Red</button>
-        <button class="green" onclick="rgb(0,255,0)">Green</button>
-        <button class="blue" onclick="rgb(0,0,255)">Blue</button>
-        <button class="white" onclick="rgb(255,255,255)">White</button>
+        <button class="red" onclick="rgb(255,0,0)">红</button>
+        <button class="green" onclick="rgb(0,255,0)">绿</button>
+        <button class="blue" onclick="rgb(0,0,255)">蓝</button>
+        <button class="white" onclick="rgb(255,255,255)">白</button>
       </div>
     </section>
 
     <section class="panel">
-      <label for="color">Color picker</label>
+      <label for="color">自选颜色</label>
       <input id="color" type="color" value="#0078ff" oninput="pick(this.value)">
     </section>
 
     <section class="panel">
-      <label for="bright">Brightness</label>
+      <label for="bright">亮度</label>
       <input id="bright" type="range" min="5" max="255" value="140" oninput="bright(this.value)">
     </section>
   </main>
@@ -151,14 +151,14 @@ static const char INDEX_HTML[] PROGMEM = R"HTML(
         const r = await fetch(path);
         return await r.text();
       } catch (e) {
-        setStatus('Request failed. Reconnect to ESP32-S3-FUN Wi-Fi.');
+        setStatus('请求失败。请重新连接 ESP32-S3-FUN Wi-Fi。');
         return '';
       }
     }
     async function pin(gpio) {
       document.getElementById('pin').textContent = gpio;
       await get('/pin?p=' + gpio);
-      setStatus('Testing GPIO' + gpio + ': white RGB square should light blue.');
+      setStatus('正在测试 GPIO' + gpio + '：白色 RGB 方块应该亮蓝色。');
     }
     function mode(name) { get('/mode?name=' + encodeURIComponent(name)); }
     function rgb(r,g,b) { get(`/rgb?r=${r}&g=${g}&b=${b}`); }
