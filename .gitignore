@@ -1,0 +1,10 @@
+esp32_s3_fun/build/
+*.bin
+*.elf
+*.map
+*.uf2
+*.hex
+.vscode/
+.idea/
+*.tmp
+*.log
